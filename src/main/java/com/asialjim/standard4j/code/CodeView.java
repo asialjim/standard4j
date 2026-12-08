@@ -47,6 +47,6 @@ public record CodeView(String code, String label, String description) implements
     public static CodeView of(Code code) {
         if (code == null)
             return null;
-        return new CodeView(code.code(), code.label(), code.description());
+        return new CodeView(code.getCode(), code.getLabel(), code.getDescription());
     }
 }

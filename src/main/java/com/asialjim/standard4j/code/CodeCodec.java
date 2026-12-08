@@ -38,7 +38,7 @@ public interface CodeCodec {
      * @return 码值；入参为 {@code null} 时返回 {@code null}
      */
     default String encode(Code code) {
-        return code == null ? null : code.code();
+        return code == null ? null : code.getCode();
     }
 
     /**

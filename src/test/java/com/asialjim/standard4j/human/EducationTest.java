@@ -31,7 +31,7 @@ class EducationTest {
     @DisplayName("GB/T 4658 码值对齐：末位 *1 毕业 / *2 结业 / *3 肄业")
     void nationalStandardCodes() {
         assertAll(
-                () -> assertEquals("90", Education.UNKNOWN.code()),
+                () -> assertEquals("90", Education.UNKNOWN.getCode()),
                 () -> assertEquals(Education.GRADUATE_EDU, Education.of("10")),
                 () -> assertEquals(Education.DOCTOR_GRADUATED, Education.of("11")),
                 () -> assertEquals(Education.MASTER_GRADUATED, Education.of("14")),

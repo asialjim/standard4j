@@ -16,9 +16,9 @@
 
 package com.asialjim.standard4j.human;
 
+import com.asialjim.standard4j.code.CodeErrorCode;
 import com.asialjim.standard4j.code.Codes;
 import com.asialjim.standard4j.exception.BusinessException;
-import com.asialjim.standard4j.exception.SystemResCode;
 import com.asialjim.standard4j.sensitive.MaskRule;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -108,12 +108,12 @@ public enum IdCardType implements MaskRule {
     private final int sensitiveRight;
 
     @Override
-    public String code() {
+    public String getCode() {
         return this.code;
     }
 
     @Override
-    public String label() {
+    public String getLabel() {
         return this.label;
     }
 
@@ -191,7 +191,7 @@ public enum IdCardType implements MaskRule {
      */
     public static IdCardType ofFinancialCode(String financialCode) {
         return ofFinancialCodeNullable(financialCode)
-                .orElseThrow(() -> new BusinessException(SystemResCode.UNMATCHED_CODE,
+                .orElseThrow(() -> new BusinessException(CodeErrorCode.UNMATCHED_CODE,
                         "未知的金融证件类型码: [" + financialCode + "]"));
     }
 

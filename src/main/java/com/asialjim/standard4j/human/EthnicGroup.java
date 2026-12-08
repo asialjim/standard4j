@@ -34,7 +34,7 @@ import java.util.Optional;
  *         GB/T 3304 数字码；旧库三字码存在重复（{@code EVE} 同时用于鄂温克族与鄂伦春族、
  *         {@code JIN} 同时用于京族与基诺族），本枚举已消歧：鄂伦春族 {@code ELC}、基诺族 {@code JNO}；</li>
  *     <li>除 GB/T 3304 的 56 个中国民族外，本枚举还收录旧库中的<b>世界主要族裔</b>（非国标扩展）：
- *         其 {@link #code()} 统一加 {@code X-} 前缀标识（如 {@code X-ARA} 阿拉伯人），与 GB 数字码明确区分；
+ *         其 {@link #getCode()} 统一加 {@code X-} 前缀标识（如 {@code X-ARA} 阿拉伯人），与 GB 数字码明确区分；
  *         {@link #getLegacyCode()} 保留旧库三字码；</li>
  * </ul>
  *
@@ -421,12 +421,12 @@ public enum EthnicGroup implements Code {
     private final String legacyCode;
 
     @Override
-    public String code() {
+    public String getCode() {
         return this.code;
     }
 
     @Override
-    public String label() {
+    public String getLabel() {
         return this.label;
     }
 
@@ -480,7 +480,7 @@ public enum EthnicGroup implements Code {
     public static EthnicGroup ofLegacy(String legacyCode) {
         return ofLegacyNullable(legacyCode)
                 .orElseThrow(() -> new com.asialjim.standard4j.exception.BusinessException(
-                        com.asialjim.standard4j.exception.SystemResCode.UNMATCHED_CODE,
+                        com.asialjim.standard4j.code.CodeErrorCode.UNMATCHED_CODE,
                         "未知的民族旧码: [" + legacyCode + "]"));
     }
 

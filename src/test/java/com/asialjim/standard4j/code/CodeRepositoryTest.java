@@ -25,9 +25,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * {@link CodeRepository}/{@link HierarchicalCodeRepository} 契约测试：
@@ -55,12 +53,12 @@ class CodeRepositoryTest {
         }
 
         @Override
-        public String code() {
+        public String getCode() {
             return this.code;
         }
 
         @Override
-        public String label() {
+        public String getLabel() {
             return this.label;
         }
 

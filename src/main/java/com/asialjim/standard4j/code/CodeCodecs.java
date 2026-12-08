@@ -28,7 +28,7 @@ package com.asialjim.standard4j.code;
 public final class CodeCodecs {
 
     /**
-     * 默认编码器：{@code encode} 取 {@link Code#code()}，{@code decode} 委托 {@link Codes}
+     * 默认编码器：{@code encode} 取 {@link Code#getCode()}，{@code decode} 委托 {@link Codes}
      */
     public static final CodeCodec DEFAULT = new CodeCodec() {
     };

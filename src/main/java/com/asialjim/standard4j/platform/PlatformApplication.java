@@ -44,7 +44,7 @@ public interface PlatformApplication extends Code {
      * @return 平台编码
      */
     default String platformCode() {
-        return this.platform().code();
+        return this.platform().getCode();
     }
 
     /**
@@ -57,6 +57,6 @@ public interface PlatformApplication extends Code {
         if (platform == null)
             return false;
         Platform own = this.platform();
-        return own != null && Objects.equals(own.code(), platform.code());
+        return own != null && Objects.equals(own.getCode(), platform.getCode());
     }
 }

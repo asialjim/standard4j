@@ -22,7 +22,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -562,12 +561,12 @@ public enum CountryOrRegion implements Code {
     private final String idd;
 
     @Override
-    public String code() {
+    public String getCode() {
         return this.code;
     }
 
     @Override
-    public String label() {
+    public String getLabel() {
         return this.label;
     }
 
@@ -621,7 +620,7 @@ public enum CountryOrRegion implements Code {
     public static CountryOrRegion ofAlpha3(String alpha3) {
         return ofAlpha3Nullable(alpha3)
                 .orElseThrow(() -> new com.asialjim.standard4j.exception.BusinessException(
-                        com.asialjim.standard4j.exception.SystemResCode.UNMATCHED_CODE,
+                        com.asialjim.standard4j.code.CodeErrorCode.UNMATCHED_CODE,
                         "未知的国家或地区 alpha-3 码: [" + alpha3 + "]"));
     }
 
@@ -665,7 +664,7 @@ public enum CountryOrRegion implements Code {
     public static CountryOrRegion ofIdd(String idd) {
         return ofIddNullable(idd)
                 .orElseThrow(() -> new com.asialjim.standard4j.exception.BusinessException(
-                        com.asialjim.standard4j.exception.SystemResCode.UNMATCHED_CODE,
+                        com.asialjim.standard4j.code.CodeErrorCode.UNMATCHED_CODE,
                         "未知的国家或地区电信区号: [" + idd + "]"));
     }
 

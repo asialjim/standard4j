@@ -17,17 +17,13 @@
 package com.asialjim.standard4j.result;
 
 import com.asialjim.standard4j.exception.SimpleResCode;
-import com.asialjim.standard4j.exception.SystemResCode;
+import com.asialjim.standard4j.exception.SystemErrorCode;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 统一响应体与分页元数据测试。
@@ -75,17 +71,17 @@ class ResultTest {
     @Test
     @DisplayName("Result：失败响应沿用 ResCode 的码值与状态码")
     void failure() {
-        Result<String> system = Result.fail(SystemResCode.INTERNAL_ERROR);
+        Result<String> system = Result.fail(SystemErrorCode.INTERNAL_ERROR);
         Result<String> dynamic = Result.fail(SimpleResCode.of("BIZ-001", "参数错误", 422));
         assertAll(
                 () -> assertFalse(system.success()),
                 () -> assertEquals(500, system.status()),
-                () -> assertEquals(SystemResCode.INTERNAL_ERROR.code(), system.code()),
+                () -> assertEquals(SystemErrorCode.INTERNAL_ERROR.getCode(), system.code()),
                 () -> assertEquals("系统内部错误", system.message()),
                 () -> assertEquals(422, dynamic.status()),
                 () -> assertEquals("BIZ-001", dynamic.code()),
                 () -> assertEquals("参数错误", dynamic.message()),
-                () -> assertFalse(Result.fail(SystemResCode.SYSTEM_BUSY, "稍后重试").message().isEmpty())
+                () -> assertFalse(Result.fail(SystemErrorCode.SYSTEM_BUSY, "稍后重试").message().isEmpty())
         );
     }
 
@@ -93,9 +89,9 @@ class ResultTest {
     @DisplayName("SimpleResCode：动态码值与状态码兜底")
     void simpleResCode() {
         assertAll(
-                () -> assertEquals(400, SimpleResCode.of("X", "x").status()),
-                () -> assertEquals(400, SimpleResCode.of("X", "x", 0).status()),
-                () -> assertEquals("X", SimpleResCode.of("X", "x").code()),
+                () -> assertEquals(400, SimpleResCode.of("X", "x").getStatus()),
+                () -> assertEquals(400, SimpleResCode.of("X", "x", 0).getStatus()),
+                () -> assertEquals("X", SimpleResCode.of("X", "x").getCode()),
                 () -> assertThrows(NullPointerException.class, () -> SimpleResCode.of(null, "x"))
         );
     }

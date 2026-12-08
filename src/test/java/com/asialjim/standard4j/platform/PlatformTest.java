@@ -24,10 +24,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 平台契约与平台应用仓库契约测试。
@@ -49,12 +46,12 @@ class PlatformTest {
         }
 
         @Override
-        public String code() {
+        public String getCode() {
             return this.code;
         }
 
         @Override
-        public String label() {
+        public String getLabel() {
             return this.label;
         }
     }
@@ -77,12 +74,12 @@ class PlatformTest {
         }
 
         @Override
-        public String code() {
+        public String getCode() {
             return this.code;
         }
 
         @Override
-        public String label() {
+        public String getLabel() {
             return this.label;
         }
 

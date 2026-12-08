@@ -17,7 +17,6 @@
 package com.asialjim.standard4j.code;
 
 import com.asialjim.standard4j.exception.BusinessException;
-import com.asialjim.standard4j.exception.SystemResCode;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -58,7 +57,7 @@ public interface AliasTable<T extends Code> {
      */
     default T of(String alias) {
         return this.ofNullable(alias)
-                .orElseThrow(() -> new BusinessException(SystemResCode.UNMATCHED_CODE,
+                .orElseThrow(() -> new BusinessException(CodeErrorCode.UNMATCHED_CODE,
                         "未知的字典别名[" + this.namespace() + "]: [" + alias + "]"));
     }
 

@@ -17,7 +17,6 @@
 package com.asialjim.standard4j.code;
 
 import com.asialjim.standard4j.exception.BusinessException;
-import com.asialjim.standard4j.exception.SystemResCode;
 
 import java.util.Optional;
 
@@ -36,7 +35,7 @@ public abstract class Codes {
     }
 
     /**
-     * 严格查找：未匹配抛 {@link BusinessException}（{@link SystemResCode#UNMATCHED_CODE}，HTTP 400）。
+     * 严格查找：未匹配抛 {@link BusinessException}（{@link CodeErrorCode#UNMATCHED_CODE}，HTTP 400）。
      *
      * @param values 字典枚举全量值
      * @param code   码值或枚举常量名（不区分大小写，容忍首尾空白）
@@ -46,7 +45,7 @@ public abstract class Codes {
     public static <T extends Code> T of(T[] values, String code) {
         return ofNullable(values, code)
                 .orElseThrow(() -> new BusinessException(
-                        SystemResCode.UNMATCHED_CODE, "未知的字典码值: [" + code + "]"));
+                        CodeErrorCode.UNMATCHED_CODE, "未知的字典码值: [" + code + "]"));
     }
 
     /**
@@ -64,7 +63,7 @@ public abstract class Codes {
         if (trimmed.isEmpty())
             return Optional.empty();
         for (T value : values) {
-            if (value.code().equalsIgnoreCase(trimmed))
+            if (value.getCode().equalsIgnoreCase(trimmed))
                 return Optional.of(value);
             if (value instanceof Enum<?> asEnum && asEnum.name().equalsIgnoreCase(trimmed))
                 return Optional.of(value);

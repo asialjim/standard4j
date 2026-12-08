@@ -24,22 +24,22 @@ import java.util.Objects;
  * <p>典型场景：从结构化消息（如 {@code SYS-ERR:I/O:TIMEOUT|I/O超时}）解析出
  * 错误码与消息后，构造 {@link BusinessException} 或其他统一响应。</p>
  *
- * @param code   业务错误码
- * @param label  展示消息
- * @param status HTTP 语义状态码；小于等于 0 时按 400 处理
+ * @param getCode   业务错误码
+ * @param getLabel  展示消息
+ * @param getStatus HTTP 语义状态码；小于等于 0 时按 400 处理
  * @author <a href="mailto:asialjim@hotmail.com">Asial Jim</a>
  * @since 1.0.0
  */
-public record SimpleResCode(String code, String label, int status) implements ResCode {
+public record SimpleResCode(String getCode, String getLabel, int getStatus) implements ResCode {
 
     public SimpleResCode {
-        Objects.requireNonNull(code, "code 不能为空");
-        if (code.isBlank())
+        Objects.requireNonNull(getCode, "code 不能为空");
+        if (getCode.isBlank())
             throw new IllegalArgumentException("code 不能为空白");
-        if (label == null)
-            label = "";
-        if (status <= 0)
-            status = 400;
+        if (getLabel == null)
+            getLabel = "";
+        if (getStatus <= 0)
+            getStatus = 400;
     }
 
     /**

@@ -16,13 +16,11 @@
 
 package com.asialjim.standard4j.exception;
 
+import com.asialjim.standard4j.code.CodeErrorCode;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 异常体系与错误码行为测试。
@@ -34,15 +32,15 @@ class ExceptionTest {
     void resCodeFactories() {
         assertAll(
                 () -> {
-                    BusinessException ex = SystemResCode.UNMATCHED_CODE.ex("未知的字典码值: [99]");
-                    assertEquals(SystemResCode.UNMATCHED_CODE.code(), ex.code());
-                    assertEquals(SystemResCode.UNMATCHED_CODE.status(), ex.status());
+                    BusinessException ex = CodeErrorCode.UNMATCHED_CODE.ex("未知的字典码值: [99]");
+                    assertEquals(CodeErrorCode.UNMATCHED_CODE.getCode(), ex.getCode());
+                    assertEquals(CodeErrorCode.UNMATCHED_CODE.getStatus(), ex.getStatus());
                     assertEquals("未知的字典码值: [99]", ex.getMessage());
-                    assertSame(SystemResCode.UNMATCHED_CODE, ex.resCode());
+                    assertSame(CodeErrorCode.UNMATCHED_CODE, ex.resCode());
                 },
                 () -> {
-                    BusinessException ex = assertThrows(BusinessException.class, SystemResCode.SYSTEM_BUSY::thr);
-                    assertEquals(SystemResCode.SYSTEM_BUSY.code(), ex.code());
+                    BusinessException ex = assertThrows(BusinessException.class, SystemErrorCode.SYSTEM_BUSY::thr);
+                    assertEquals(SystemErrorCode.SYSTEM_BUSY.getCode(), ex.getCode());
                     assertEquals("系统繁忙", ex.getMessage());
                 }
         );
@@ -53,8 +51,8 @@ class ExceptionTest {
     void specializedExceptions() {
         assertAll(
                 () -> {
-                    SystemException ex = new SystemException(SystemResCode.INTERNAL_ERROR, "数据库连接失败");
-                    assertEquals(SystemResCode.INTERNAL_ERROR.code(), ex.code());
+                    SystemException ex = new SystemException(SystemErrorCode.INTERNAL_ERROR, "数据库连接失败");
+                    assertEquals(SystemErrorCode.INTERNAL_ERROR.getCode(), ex.getCode());
                     assertEquals("数据库连接失败", ex.getMessage());
                 },
                 () -> {

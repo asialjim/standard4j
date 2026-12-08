@@ -32,7 +32,7 @@ class EthnicGroupTest {
     void nationalStandardCodes() {
         assertAll(
                 () -> assertEquals(56, java.util.Arrays.stream(EthnicGroup.values())
-                        .filter(g -> g.code().matches("\\d{2}")).count()),
+                        .filter(g -> g.getCode().matches("\\d{2}")).count()),
                 () -> assertEquals(EthnicGroup.HAN, EthnicGroup.of("01")),
                 () -> assertEquals(EthnicGroup.MONGOL, EthnicGroup.of("02")),
                 () -> assertEquals(EthnicGroup.HUI, EthnicGroup.of("03")),
@@ -62,7 +62,7 @@ class EthnicGroupTest {
     void unknownConvention() {
         assertAll(
                 () -> assertEquals(EthnicGroup.UNKNOWN, EthnicGroup.unknown()),
-                () -> assertEquals("-", EthnicGroup.UNKNOWN.code())
+                () -> assertEquals("-", EthnicGroup.UNKNOWN.getCode())
         );
     }
 
@@ -75,7 +75,7 @@ class EthnicGroupTest {
                 () -> assertEquals(EthnicGroup.ARAB, EthnicGroup.ofLegacy("ARA")),
                 () -> assertEquals(EthnicGroup.JEWISH, EthnicGroup.ofLegacy("JEW")),
                 () -> assertEquals(63, java.util.Arrays.stream(EthnicGroup.values())
-                        .filter(g -> g.code().startsWith("X-")).count()),
+                        .filter(g -> g.getCode().startsWith("X-")).count()),
                 // 1 UNKNOWN + 56 GB/T 3304 + 63 世界族裔
                 () -> assertEquals(120, EthnicGroup.values().length)
         );

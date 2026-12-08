@@ -20,9 +20,7 @@ import com.asialjim.standard4j.human.IdCardType;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 脱敏契约（{@code sensitive}）测试：敏感段定位、段内掩码、常用规则与 no-op 兜底。
@@ -36,7 +34,7 @@ class SensitiveTest {
                 () -> assertEquals(6, CommonMaskRule.ID_CARD.sensitiveLeft()),
                 () -> assertEquals(4, CommonMaskRule.ID_CARD.sensitiveRight()),
                 () -> assertEquals('*', CommonMaskRule.ID_CARD.maskChar()),
-                () -> assertEquals("身份证号", CommonMaskRule.ID_CARD.label())
+                () -> assertEquals("身份证号", CommonMaskRule.ID_CARD.getLabel())
         );
     }
 

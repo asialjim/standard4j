@@ -28,11 +28,7 @@ import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * 命名标准（{@code entity}）契约测试：接口组合、周岁推导、证件有效期判定。
@@ -54,12 +50,12 @@ class EntityStandardTest {
         }
 
         @Override
-        public String code() {
+        public String getCode() {
             return this.code;
         }
 
         @Override
-        public String label() {
+        public String getLabel() {
             return this.label;
         }
     }

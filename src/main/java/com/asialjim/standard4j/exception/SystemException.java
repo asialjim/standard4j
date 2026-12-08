@@ -28,7 +28,7 @@ public class SystemException extends RuntimeException implements ResCode {
     private final ResCode resCode;
 
     public SystemException(ResCode resCode) {
-        this(resCode, resCode.msg());
+        this(resCode, resCode.getMsg());
     }
 
     public SystemException(ResCode resCode, String message) {
@@ -51,22 +51,22 @@ public class SystemException extends RuntimeException implements ResCode {
     }
 
     @Override
-    public String code() {
-        return this.resCode.code();
+    public String getCode() {
+        return this.resCode.getCode();
     }
 
     @Override
-    public String label() {
-        return this.resCode.label();
+    public String getLabel() {
+        return this.resCode.getLabel();
     }
 
     @Override
-    public String msg() {
+    public String getMsg() {
         return getMessage();
     }
 
     @Override
-    public int status() {
-        return this.resCode.status();
+    public int getStatus() {
+        return this.resCode.getStatus();
     }
 }

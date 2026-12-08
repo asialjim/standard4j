@@ -108,7 +108,7 @@ public record Result<T>(boolean success, int status, String code, String message
      */
     public static <T> Result<T> fail(ResCode resCode) {
         Objects.requireNonNull(resCode, "resCode 不能为空");
-        return new Result<>(false, resCode.status(), resCode.code(), resCode.msg(), null, null);
+        return new Result<>(false, resCode.getStatus(), resCode.getCode(), resCode.getMsg(), null, null);
     }
 
     /**
@@ -121,8 +121,8 @@ public record Result<T>(boolean success, int status, String code, String message
      */
     public static <T> Result<T> fail(ResCode resCode, String message) {
         Objects.requireNonNull(resCode, "resCode 不能为空");
-        return new Result<>(false, resCode.status(), resCode.code(),
-                message == null ? resCode.msg() : message, null, null);
+        return new Result<>(false, resCode.getStatus(), resCode.getCode(),
+                message == null ? resCode.getMsg() : message, null, null);
     }
 
     /**

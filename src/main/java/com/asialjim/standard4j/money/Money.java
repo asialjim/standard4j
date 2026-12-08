@@ -17,7 +17,6 @@
 package com.asialjim.standard4j.money;
 
 import com.asialjim.standard4j.exception.BusinessException;
-import com.asialjim.standard4j.exception.SystemResCode;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -112,7 +111,7 @@ public record Money(BigDecimal amount, Currency currency) implements Comparable<
 
     private void requireSameCurrency(Money other) {
         if (this.currency != other.currency)
-            throw new BusinessException(SystemResCode.CURRENCY_MISMATCH,
-                    "币种不一致: " + this.currency.code() + " vs " + other.currency.code());
+            throw new BusinessException(MoneyErrorCode.CURRENCY_MISMATCH,
+                    "币种不一致: " + this.currency.getCode() + " vs " + other.currency.getCode());
     }
 }

@@ -67,12 +67,12 @@ public enum MaritalStatus implements Code {
     }
 
     @Override
-    public String code() {
+    public String getCode() {
         return this.code;
     }
 
     @Override
-    public String label() {
+    public String getLabel() {
         return this.label;
     }
 

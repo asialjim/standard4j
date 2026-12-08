@@ -19,9 +19,7 @@ package com.asialjim.standard4j.i18n;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * {@link Language} 契约测试：ISO 639-1 常用语言子集（使用人数 &gt; 5000 万）。
@@ -54,7 +52,7 @@ class LanguageTest {
     @DisplayName("UNKNOWN 约定（\"-\"）")
     void unknownConvention() {
         assertAll(
-                () -> assertEquals("-", Language.UNKNOWN.code()),
+                () -> assertEquals("-", Language.UNKNOWN.getCode()),
                 () -> assertEquals(Language.UNKNOWN, Language.unknown())
         );
     }

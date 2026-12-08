@@ -20,9 +20,7 @@ import com.asialjim.standard4j.exception.BusinessException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * {@link CountryOrRegion} 契约测试：ISO 3166-1 全量 alpha-2 对齐。
@@ -100,10 +98,10 @@ class CountryOrRegionTest {
     void unknownAndLabels() {
         assertAll(
                 () -> assertEquals(CountryOrRegion.UNKNOWN, CountryOrRegion.unknown()),
-                () -> assertEquals("-", CountryOrRegion.UNKNOWN.code()),
-                () -> assertEquals("中国", CountryOrRegion.CHINA.label()),
-                () -> assertEquals("刚果（金）", CountryOrRegion.DR_CONGO.label()),
-                () -> assertEquals("土耳其", CountryOrRegion.TURKIYE.label())
+                () -> assertEquals("-", CountryOrRegion.UNKNOWN.getCode()),
+                () -> assertEquals("中国", CountryOrRegion.CHINA.getLabel()),
+                () -> assertEquals("刚果（金）", CountryOrRegion.DR_CONGO.getLabel()),
+                () -> assertEquals("土耳其", CountryOrRegion.TURKIYE.getLabel())
         );
     }
 }

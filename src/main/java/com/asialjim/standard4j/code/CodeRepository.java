@@ -17,7 +17,6 @@
 package com.asialjim.standard4j.code;
 
 import com.asialjim.standard4j.exception.BusinessException;
-import com.asialjim.standard4j.exception.SystemResCode;
 
 import java.util.Optional;
 
@@ -29,7 +28,7 @@ import java.util.Optional;
  * 由使用方自行实现，本接口约束其查询口径与枚举一致：</p>
  * <ul>
  *     <li>{@link #ofNullable(String)}：宽容查找，未命中返回空 {@link Optional}（实现方必须提供）；</li>
- *     <li>{@link #of(String)}：严格查找，未命中抛 {@link BusinessException}（{@link SystemResCode#UNMATCHED_CODE}）；</li>
+ *     <li>{@link #of(String)}：严格查找，未命中抛 {@link BusinessException}（{@link CodeErrorCode#UNMATCHED_CODE}）；</li>
  *     <li>{@link #ofOrDefault(String)}：宽容解析，未命中落 {@link #unknown()}。</li>
  * </ul>
  *
@@ -58,14 +57,14 @@ public interface CodeRepository<T extends Code> {
     Optional<T> ofNullable(String code);
 
     /**
-     * 严格查找：未命中抛 {@link BusinessException}（{@link SystemResCode#UNMATCHED_CODE}）
+     * 严格查找：未命中抛 {@link BusinessException}（{@link CodeErrorCode#UNMATCHED_CODE}）
      *
      * @param code 码值
      * @return 命中的字典项
      */
     default T of(String code) {
         return this.ofNullable(code)
-                .orElseThrow(() -> new BusinessException(SystemResCode.UNMATCHED_CODE, "未知的字典码值: [" + code + "]"));
+                .orElseThrow(() -> new BusinessException(CodeErrorCode.UNMATCHED_CODE, "未知的字典码值: [" + code + "]"));
     }
 
     /**

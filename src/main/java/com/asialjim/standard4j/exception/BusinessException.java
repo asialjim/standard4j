@@ -24,7 +24,7 @@ package com.asialjim.standard4j.exception;
  *
  * <p>边界约定：{@link BusinessException} 及其码值可承载业务层的一切错误
  * （含请求非法、无权访问、资源不存在等用户侧错误）；系统自身故障优先使用
- * {@link SystemException} 配合 {@link SystemResCode}（只含系统故障码）。</p>
+ * {@link SystemException} 配合 {@link SystemErrorCode}（只含系统故障码）。</p>
  *
  * @author <a href="mailto:asialjim@hotmail.com">Asial Jim</a>
  * @since 1.0.0
@@ -34,7 +34,7 @@ public class BusinessException extends RuntimeException implements ResCode {
     private final ResCode resCode;
 
     public BusinessException(ResCode resCode) {
-        this(resCode, resCode.msg());
+        this(resCode, resCode.getMsg());
     }
 
     public BusinessException(ResCode resCode, String message) {
@@ -57,22 +57,22 @@ public class BusinessException extends RuntimeException implements ResCode {
     }
 
     @Override
-    public String code() {
-        return this.resCode.code();
+    public String getCode() {
+        return this.resCode.getCode();
     }
 
     @Override
-    public String label() {
-        return this.resCode.label();
+    public String getLabel() {
+        return this.resCode.getLabel();
     }
 
     @Override
-    public String msg() {
+    public String getMsg() {
         return getMessage();
     }
 
     @Override
-    public int status() {
-        return this.resCode.status();
+    public int getStatus() {
+        return this.resCode.getStatus();
     }
 }

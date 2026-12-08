@@ -43,6 +43,6 @@ public interface PlatformApplicationRepository extends CodeRepository<PlatformAp
      * @return 应用列表；无匹配返回空列表（不返回 {@code null}）
      */
     default List<PlatformApplication> ofPlatform(Platform platform) {
-        return platform == null ? List.of() : ofPlatform(platform.code());
+        return platform == null ? List.of() : ofPlatform(platform.getCode());
     }
 }

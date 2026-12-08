@@ -21,7 +21,7 @@ import com.asialjim.standard4j.code.Code;
 /**
  * 平台契约 —— 承载业务应用的运行平台（如官网、App、小程序、开放平台等）。
  *
- * <p>平台本身是标准字典项：{@link #code()} 为平台编码，{@link #label()} 为展示名。
+ * <p>平台本身是标准字典项：{@link #getCode()} 为平台编码，{@link #getLabel()} 为展示名。
  * 平台的具体码值由使用方定义（封闭枚举、数据库字典表均可），本库不内置任何平台数据。</p>
  *
  * @author <a href="mailto:asialjim@hotmail.com">Asial Jim</a>

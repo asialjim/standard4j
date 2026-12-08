@@ -63,7 +63,7 @@ class DegreeTest {
                 () -> assertEquals(Degree.MILITARY_MASTER_PRO, Degree.of("352")),
                 () -> assertEquals(Degree.ARCHITECTURE_BACHELOR_PRO, Degree.of("444")),
                 () -> assertEquals(16, java.util.Arrays.stream(Degree.values())
-                        .filter(d -> d.code().matches("[234]\\d{2}") && d.label().contains("专业学位"))
+                        .filter(d -> d.getCode().matches("[234]\\d{2}") && d.getLabel().contains("专业学位"))
                         .count())
         );
     }
@@ -72,7 +72,7 @@ class DegreeTest {
     @DisplayName("标准无'未知'码值：按约定取 \"-\"")
     void unknownConvention() {
         assertAll(
-                () -> assertEquals("-", Degree.UNKNOWN.code()),
+                () -> assertEquals("-", Degree.UNKNOWN.getCode()),
                 () -> assertEquals(Degree.UNKNOWN, Degree.unknown()),
                 () -> assertEquals(Degree.UNKNOWN, Degree.ofOrDefault("999"))
         );

@@ -22,7 +22,7 @@ import com.asialjim.standard4j.code.Code;
  * 统一响应码/错误码接口：既是响应码标准，也是异常的码值载体。
  *
  * <p>错误码枚举同样实现 {@link Code} 字典接口，与字典体系共用基础设施；
- * 错误码编码规范：字符串码，模块前缀 + 数字（如 {@code "STD-00001"}）。</p>
+ * 错误码编码规范：四段语义 {@code {库前缀}.{域}.{主体}.{结果}}，如 {@code "STD.SYSTEM.INTERNAL.ERROR"}。</p>
  *
  * <p>工厂方法：{@link #ex()} / {@link #ex(String)} 构建 {@link BusinessException}；
  * {@link #thr()} / {@link #thr(String)} 直接抛出。</p>
@@ -37,15 +37,15 @@ public interface ResCode extends Code {
      *
      * @return 状态码（如 400/401/403/404/500）
      */
-    int status();
+    int getStatus();
 
     /**
      * 默认消息
      *
-     * @return 默认返回 {@link #label()}；异常实例会以实际 message 覆盖
+     * @return 默认返回 {@link #getLabel()}；异常实例会以实际 message 覆盖
      */
-    default String msg() {
-        return label();
+    default String getMsg() {
+        return getLabel();
     }
 
     /**

@@ -19,9 +19,7 @@ package com.asialjim.standard4j.human;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * {@link MaritalStatus} 契约测试：GB/T 2261.2-2003 码值对齐。
@@ -32,7 +30,7 @@ class MaritalStatusTest {
     @DisplayName("GB/T 2261.2 码值对齐：10 未婚 … 90 未说明")
     void nationalStandardCodes() {
         assertAll(
-                () -> assertEquals("90", MaritalStatus.UNKNOWN.code()),
+                () -> assertEquals("90", MaritalStatus.UNKNOWN.getCode()),
                 () -> assertEquals(MaritalStatus.UNMARRIED, MaritalStatus.of("10")),
                 () -> assertEquals(MaritalStatus.MARRIED, MaritalStatus.of("20")),
                 () -> assertEquals(MaritalStatus.FIRST_MARRIAGE, MaritalStatus.of("21")),

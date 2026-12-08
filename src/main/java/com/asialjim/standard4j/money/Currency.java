@@ -429,12 +429,12 @@ public enum Currency implements Code {
     }
 
     @Override
-    public String code() {
+    public String getCode() {
         return this.code;
     }
 
     @Override
-    public String label() {
+    public String getLabel() {
         return this.label;
     }
 
@@ -487,7 +487,7 @@ public enum Currency implements Code {
     public static Currency ofNumericCode(String numericCode) {
         return ofNumericCodeNullable(numericCode)
                 .orElseThrow(() -> new com.asialjim.standard4j.exception.BusinessException(
-                        com.asialjim.standard4j.exception.SystemResCode.UNMATCHED_CODE,
+                        com.asialjim.standard4j.code.CodeErrorCode.UNMATCHED_CODE,
                         "未知的货币数字码: [" + numericCode + "]"));
     }
 

@@ -32,7 +32,7 @@ class PoliticalAffiliationTest {
     void nationalStandardCodes() {
         assertAll(
                 () -> assertEquals(13, java.util.Arrays.stream(PoliticalAffiliation.values())
-                        .filter(p -> p.code().matches("\\d{2}")).count()),
+                        .filter(p -> p.getCode().matches("\\d{2}")).count()),
                 () -> assertEquals(PoliticalAffiliation.CPC_MEMBER, PoliticalAffiliation.of("01")),
                 () -> assertEquals(PoliticalAffiliation.CPC_PROBATIONARY_MEMBER, PoliticalAffiliation.of("02")),
                 () -> assertEquals(PoliticalAffiliation.CYL_MEMBER, PoliticalAffiliation.of("03")),
@@ -48,7 +48,7 @@ class PoliticalAffiliationTest {
     @DisplayName("标准无'未知'码值：按约定取 \"-\"")
     void unknownConvention() {
         assertAll(
-                () -> assertEquals("-", PoliticalAffiliation.UNKNOWN.code()),
+                () -> assertEquals("-", PoliticalAffiliation.UNKNOWN.getCode()),
                 () -> assertEquals(PoliticalAffiliation.UNKNOWN, PoliticalAffiliation.unknown()),
                 () -> assertEquals(PoliticalAffiliation.UNKNOWN, PoliticalAffiliation.ofOrDefault("99"))
         );

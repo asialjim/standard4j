@@ -16,17 +16,15 @@
 
 package com.asialjim.standard4j.human;
 
+import com.asialjim.standard4j.code.CodeErrorCode;
 import com.asialjim.standard4j.code.CodeView;
 import com.asialjim.standard4j.exception.BusinessException;
-import com.asialjim.standard4j.exception.SystemResCode;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * {@link Gender} 查找三口径与视图契约测试 —— 同时作为全库字典枚举的行为基准。
@@ -51,12 +49,12 @@ class GenderTest {
     }
 
     @Test
-    @DisplayName("严格查找：未匹配抛 BusinessException（SystemResCode.UNMATCHED_CODE）")
+    @DisplayName("严格查找：未匹配抛 BusinessException（CodeErrorCode.UNMATCHED_CODE）")
     void ofThrowsOnUnknown() {
         assertAll(
                 () -> {
                     BusinessException ex = assertThrows(BusinessException.class, () -> Gender.of("5"));
-                    assertEquals(SystemResCode.UNMATCHED_CODE.code(), ex.code());
+                    assertEquals(CodeErrorCode.UNMATCHED_CODE.getCode(), ex.getCode());
                 },
                 () -> assertThrows(BusinessException.class, () -> Gender.of(null))
         );
@@ -97,10 +95,10 @@ class GenderTest {
     @DisplayName("GB/T 2261.1 码值对齐")
     void nationalStandardCodes() {
         assertAll(
-                () -> assertEquals("0", Gender.UNKNOWN.code()),
-                () -> assertEquals("1", Gender.MALE.code()),
-                () -> assertEquals("2", Gender.FEMALE.code()),
-                () -> assertEquals("9", Gender.UNSTATED.code())
+                () -> assertEquals("0", Gender.UNKNOWN.getCode()),
+                () -> assertEquals("1", Gender.MALE.getCode()),
+                () -> assertEquals("2", Gender.FEMALE.getCode()),
+                () -> assertEquals("9", Gender.UNSTATED.getCode())
         );
     }
 }
