@@ -18,7 +18,6 @@ package com.asialjim.standard4j.result;
 
 import com.asialjim.standard4j.exception.ResCode;
 
-import java.util.List;
 import java.util.Objects;
 
 /**
@@ -35,12 +34,11 @@ import java.util.Objects;
  * @param code    业务响应码
  * @param message 提示消息
  * @param data    业务数据
- * @param page    分页元数据；非分页响应为 {@code null}
  * @param <T>     业务数据类型
  * @author <a href="mailto:asialjim@hotmail.com">Asial Jim</a>
  * @since 1.0.0
  */
-public record Result<T>(boolean success, int status, String code, String message, T data, PageMeta page) {
+public record Result<T>(boolean success, int status, String code, String message, T data) {
 
     /** 成功响应码 */
     public static final String SUCCESS_CODE = "0";
@@ -61,7 +59,7 @@ public record Result<T>(boolean success, int status, String code, String message
      * @return {@link Result}
      */
     public static <T> Result<T> ok() {
-        return new Result<>(true, 200, SUCCESS_CODE, SUCCESS_MESSAGE, null, null);
+        return new Result<>(true, 200, SUCCESS_CODE, SUCCESS_MESSAGE, null);
     }
 
     /**
@@ -72,32 +70,10 @@ public record Result<T>(boolean success, int status, String code, String message
      * @return {@link Result}
      */
     public static <T> Result<T> ok(T data) {
-        return new Result<>(true, 200, SUCCESS_CODE, SUCCESS_MESSAGE, data, null);
+        return new Result<>(true, 200, SUCCESS_CODE, SUCCESS_MESSAGE, data);
     }
 
-    /**
-     * 成功响应（带分页元数据）
-     *
-     * @param data 业务数据
-     * @param page 分页元数据
-     * @param <T>  业务数据类型
-     * @return {@link Result}
-     */
-    public static <T> Result<T> ok(T data, PageMeta page) {
-        return new Result<>(true, 200, SUCCESS_CODE, SUCCESS_MESSAGE, data, page);
-    }
 
-    /**
-     * 分页成功响应：数据固定为记录列表
-     *
-     * @param records 当前页记录
-     * @param page    分页元数据
-     * @param <T>     记录类型
-     * @return {@link Result}
-     */
-    public static <T> Result<List<T>> page(List<T> records, PageMeta page) {
-        return ok(records, page);
-    }
 
     /**
      * 失败响应
@@ -108,7 +84,7 @@ public record Result<T>(boolean success, int status, String code, String message
      */
     public static <T> Result<T> fail(ResCode resCode) {
         Objects.requireNonNull(resCode, "resCode 不能为空");
-        return new Result<>(false, resCode.getStatus(), resCode.getCode(), resCode.getMsg(), null, null);
+        return new Result<>(false, resCode.getStatus(), resCode.getCode(), resCode.getMsg(), null);
     }
 
     /**
@@ -122,7 +98,7 @@ public record Result<T>(boolean success, int status, String code, String message
     public static <T> Result<T> fail(ResCode resCode, String message) {
         Objects.requireNonNull(resCode, "resCode 不能为空");
         return new Result<>(false, resCode.getStatus(), resCode.getCode(),
-                message == null ? resCode.getMsg() : message, null, null);
+                message == null ? resCode.getMsg() : message, null);
     }
 
     /**
@@ -135,51 +111,11 @@ public record Result<T>(boolean success, int status, String code, String message
      * @return {@link Result}
      */
     public static <T> Result<T> fail(int status, String code, String message) {
-        return new Result<>(false, status, code, message, null, null);
+        return new Result<>(false, status, code, message, null);
     }
 
-    /**
-     * 是否包含分页元数据
-     *
-     * @return 包含返回 {@code true}
-     */
-    public boolean paged() {
-        return this.page != null;
-    }
 
-    /**
-     * 当前页（非分页响应返回 0）
-     *
-     * @return 当前页
-     */
-    public int currentPage() {
-        return this.page == null ? 0 : this.page.currentPage();
-    }
 
-    /**
-     * 当前页大小（非分页响应返回 0）
-     *
-     * @return 页大小
-     */
-    public int pageSize() {
-        return this.page == null ? 0 : this.page.pageSize();
-    }
 
-    /**
-     * 总页数（非分页响应返回 0）
-     *
-     * @return 总页数
-     */
-    public int totalPages() {
-        return this.page == null ? 0 : this.page.totalPages();
-    }
 
-    /**
-     * 总记录数（非分页响应返回 0）
-     *
-     * @return 总记录数
-     */
-    public long totalRecords() {
-        return this.page == null ? 0 : this.page.totalRecords();
-    }
 }

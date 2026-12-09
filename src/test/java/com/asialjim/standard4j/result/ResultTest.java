@@ -47,24 +47,16 @@ class ResultTest {
     }
 
     @Test
-    @DisplayName("Result：成功、分页成功与失败")
+    @DisplayName("Result：成功响应")
     void resultFactories() {
-        PageMeta page = PageMeta.of(3, 2, 1);
-        Result<List<String>> paged = Result.page(List.of("a", "b"), page);
+        // 分页不进 Result——它是业务语义，由返回类型自己表达
+        // （Result<List<T>> 显式声明，或者专门的 Page<T> 类型）
         assertAll(
                 () -> assertEquals(Result.SUCCESS_CODE, Result.ok("x").code()),
                 () -> assertEquals("x", Result.ok("x").data()),
                 () -> assertTrue(Result.ok("x").success()),
                 () -> assertEquals(200, Result.ok("x").status()),
-                () -> assertFalse(Result.ok("x").paged()),
-                () -> assertTrue(paged.paged()),
-                () -> assertEquals(page, paged.page()),
-                () -> assertEquals(1, paged.currentPage()),
-                () -> assertEquals(2, paged.pageSize()),
-                () -> assertEquals(2, paged.totalPages()),
-                () -> assertEquals(3, paged.totalRecords()),
-                () -> assertEquals(0, Result.ok("x").currentPage()),
-                () -> assertEquals(List.of("a", "b"), paged.data())
+                () -> assertEquals(List.of("a", "b"), Result.ok(List.of("a", "b")).data())
         );
     }
 
